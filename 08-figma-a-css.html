@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Figma a CSS · PisJunts</title>
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Navegació de la presentació">
+<a class="nav__link" href="07-html.html">‹ Anterior</a>
+<span class="nav__pos"><span class="nav__marca">PisJunts</span><span class="nav__num">8 / 11</span></span>
+<a class="nav__link nav__link--next" href="09-css-fragmento.html">Següent ›</a>
+<span class="nav__barra" style="--p:72.7%" aria-hidden="true"></span>
+</nav>
+<main class="card" style="--cols:0.9fr 1.1fr">
+<section class="text"><p class="etapa">Implementació</p><h1>De Figma a CSS</h1><ul class="punts"><li><strong>Tipografia:</strong> Inter (sans-serif), pes 400 al text i 700 a títols i botons</li><li><strong>Verd #087e78:</strong> botons primaris i accions</li><li><strong>Menta i rosa:</strong> fons de saldos positius i negatius</li><li>Es converteixen en variables CSS, definides un sol cop a <code>:root</code></li></ul></section><div class="visual"><div class="columna"><ul class="paleta"><li style="background:#087e78;color:#ffffff">verd<span>#087e78</span></li><li style="background:#e5f6f1;color:#172e35">menta<span>#e5f6f1</span></li><li style="background:#f5f8f7;color:#172e35">fons<span>#f5f8f7</span></li><li style="background:#172e35;color:#ffffff">tinta<span>#172e35</span></li><li style="background:#b43e49;color:#ffffff">vermell<span>#b43e49</span></li><li style="background:#fdecef;color:#172e35">rosa<span>#fdecef</span></li></ul><pre class="codi" data-fitxer="style.css"><code>:root {
+  --verd: #087e78;
+  --menta: #e5f6f1;
+  --fons: #f5f8f7;
+  --tinta: #172e35;
+  --vermell: #b43e49;
+  --rosa: #fdecef;
+}
+body { font-family: "Inter", sans-serif; }</code></pre></div></div>
+</main>
+</body>
+</html>

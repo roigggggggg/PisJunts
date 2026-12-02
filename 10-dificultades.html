@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dificultats · PisJunts</title>
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Navegació de la presentació">
+<a class="nav__link" href="09-css-fragmento.html">‹ Anterior</a>
+<span class="nav__pos"><span class="nav__marca">PisJunts</span><span class="nav__num">10 / 11</span></span>
+<a class="nav__link nav__link--next" href="11-conclusiones.html">Següent ›</a>
+<span class="nav__barra" style="--p:90.9%" aria-hidden="true"></span>
+</nav>
+<main class="card" style="--cols:1.05fr 0.95fr">
+<section class="text"><p class="etapa">Tancament</p><h1>Dificultats</h1><ul class="punts"><li><strong>Més difícil:</strong> el repartiment desigual i el cas dels 3,50 €</li><li><strong>Va fallar:</strong> la validació dels imports, detectada amb Nielsen</li><li><strong>Solució:</strong> validar, bloquejar el botó i autocorregir</li><li>A l’HTML de la pràctica 3 només hi havia <code>div</code>: ara, etiquetes semàntiques</li><li><strong>Ho faríem diferent:</strong> provar-ho amb persones reals abans de programar</li></ul></section><div class="visual"><table class="taula"><caption>Problemes detectats</caption><thead><tr><th scope="col">Problema</th><th scope="col">Sev.</th><th scope="col">Solució</th></tr></thead><tbody><tr><th scope="row">Import amb negatius o comes mal escrites</th><td>2</td><td>Teclat decimal i imports ≤ 0 bloquejats</td></tr><tr><th scope="row">Suma manual ≠ 48,60 €</th><td>3</td><td>Botó bloquejat i autocorrecció</td></tr><tr><th scope="row">Desmarcar tots els companys</th><td>2</td><td>Mínim 1 participant actiu</td></tr></tbody></table></div>
+</main>
+</body>
+</html>

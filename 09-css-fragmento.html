@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragment de CSS · PisJunts</title>
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Navegació de la presentació">
+<a class="nav__link" href="08-figma-a-css.html">‹ Anterior</a>
+<span class="nav__pos"><span class="nav__marca">PisJunts</span><span class="nav__num">9 / 11</span></span>
+<a class="nav__link nav__link--next" href="10-dificultades.html">Següent ›</a>
+<span class="nav__barra" style="--p:81.8%" aria-hidden="true"></span>
+</nav>
+<main class="card" style="--cols:0.9fr 1.1fr">
+<section class="text"><p class="etapa">Implementació</p><h1>Fragment de CSS</h1><ul class="punts"><li><strong>Selector:</strong> classe <code>.saldo</code> i modificador <code>.saldo--negatiu</code></li><li><strong>S’aplica a:</strong> cada <code>&lt;li class="saldo"&gt;</code> de la llista de saldos</li><li>Reutilitza les variables de <code>:root</code></li><li>Resultat, amb aquest mateix CSS:</li></ul></section><div class="visual"><div class="columna"><pre class="codi" data-fitxer="style.css"><code>.saldo {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  background: var(--menta);
+  color: var(--tinta);
+  font-weight: 600;
+}
+.saldo--negatiu {
+  background: var(--rosa);
+  color: var(--vermell);
+}</code></pre><div><div class="saldo"><span>Laia · li deuen</span><span>+36,45 €</span></div><div class="saldo saldo--negatiu"><span>Marc · deu</span><span>−12,15 €</span></div></div></div></div>
+</main>
+</body>
+</html>

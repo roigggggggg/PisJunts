@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML · PisJunts</title>
+<link rel="icon" href="images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Navegació de la presentació">
+<a class="nav__link" href="06-figma-error.html">‹ Anterior</a>
+<span class="nav__pos"><span class="nav__marca">PisJunts</span><span class="nav__num">7 / 11</span></span>
+<a class="nav__link nav__link--next" href="08-figma-a-css.html">Següent ›</a>
+<span class="nav__barra" style="--p:63.6%" aria-hidden="true"></span>
+</nav>
+<main class="card" style="--cols:0.85fr 1.15fr">
+<section class="text"><p class="etapa">Implementació</p><h1>HTML sense estils</h1><ul class="punts"><li>Captura de la pantalla de repartiment sense CSS</li><li>Estructura: <code>header</code>, <code>main</code>, <code>section</code> i <code>footer</code></li><li>Cada bloc té el seu <code>h2</code> enllaçat amb <code>aria-labelledby</code></li><li>Participants dins una llista <code>ul</code></li><li><code>lang="ca"</code>, <code>title</code> i <code>alt</code> a les imatges</li></ul></section><div class="visual"><img class="mobil mobil--estret" src="images/html-sense-estils.png" alt="Pàgina de repartiment només amb HTML, sense estils: títols, llista de participants i enllaços"><div class="columna"><p class="eti">Fragment rellevant</p><pre class="codi" data-fitxer="03_repartiment.html"><code>&lt;main&gt;
+  &lt;section aria-labelledby="part"&gt;
+    &lt;h2 id="part"&gt;Participants&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Laia: 12,15 € ✓&lt;/li&gt;
+      &lt;li&gt;Marc: 12,15 € ✓&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre></div></div>
+</main>
+</body>
+</html>
