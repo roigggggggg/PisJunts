@@ -1,0 +1,440 @@
+/* PisJunts · presentació — paleta i tipografia extretes del Figma */
+:root {
+  --verd: #087e78;
+  --menta: #e5f6f1;
+  --fons: #f5f8f7;
+  --tinta: #172e35;
+  --vermell: #b43e49;
+  --rosa: #fdecef;
+  --blanc: #ffffff;
+
+  /* derivats per a la presentació */
+  --verd-fosc: #06625d;
+  --verd-clar: #5fd0c3;
+  --ombra: 0 12px 32px rgba(23, 46, 53, 0.14);
+  --ombra-suau: 0 4px 14px rgba(23, 46, 53, 0.1);
+  --cols: 1fr 1fr;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background:
+    radial-gradient(55rem 38rem at 108% -12%, rgba(8, 126, 120, 0.16), transparent 60%),
+    radial-gradient(40rem 30rem at -12% 112%, rgba(180, 62, 73, 0.08), transparent 60%),
+    radial-gradient(circle, rgba(23, 46, 53, 0.08) 1px, transparent 1.6px) 0 0 / 24px 24px,
+    var(--fons);
+  color: var(--tinta);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+/* ---------- Navegació (igual a totes les cards) ---------- */
+.nav {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.6rem 2rem 0.75rem;
+  background: var(--tinta);
+  color: var(--blanc);
+  font-size: 1.125rem;
+  box-shadow: 0 4px 18px rgba(23, 46, 53, 0.25);
+}
+.nav__pos { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+.nav__marca { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; letter-spacing: 0.02em; }
+.nav__marca::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(135deg, var(--verd-clar), var(--menta));
+}
+.nav__num { padding: 0.1rem 0.75rem; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
+
+.nav__link {
+  justify-self: start;
+  min-width: 8.5rem;
+  padding: 0.35rem 1rem;
+  border: 2px solid var(--menta);
+  border-radius: 999px;
+  color: var(--blanc);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.nav__link--next { justify-self: end; background: var(--verd); border-color: var(--verd); }
+.nav__link:hover, .nav__link:focus-visible { background: var(--menta); border-color: var(--menta); color: var(--tinta); outline: none; }
+.nav__link:hover { transform: translateX(-3px); }
+.nav__link--next:hover { transform: translateX(3px); }
+.nav__link:focus-visible { box-shadow: 0 0 0 3px var(--verd-clar); }
+.nav__spacer { min-width: 8.5rem; }
+
+/* barra de progrés: --p es defineix a cada pàgina */
+.nav__barra { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255, 255, 255, 0.12); }
+.nav__barra::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, var(--verd-clar), var(--menta));
+}
+
+/* ---------- Card ---------- */
+.card {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 3rem;
+  align-items: center;
+  min-height: 0;
+  padding: 1rem 3rem 1.25rem;
+}
+.text, .visual { min-height: 0; min-width: 0; }
+.text { animation: entra 0.6s ease both; }
+.visual {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  height: 100%;
+  animation: entra 0.7s 0.15s ease both;
+}
+/* taca decorativa darrere de l'element visual */
+.visual::before {
+  content: "";
+  position: absolute;
+  inset: 8% -1.5rem;
+  z-index: -1;
+  border-radius: 2.5rem;
+  background: linear-gradient(135deg, rgba(229, 246, 241, 0.95), rgba(229, 246, 241, 0.35));
+  border: 1px solid rgba(8, 126, 120, 0.12);
+}
+
+/* etiqueta de fase sobre el títol */
+.etapa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: var(--menta);
+  color: var(--verd-fosc);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.etapa::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--verd); }
+
+h1 { margin: 0 0 1.1rem; font-size: 2.75rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+h1::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 0.35rem;
+  margin-top: 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--verd), var(--verd-clar));
+}
+
+ul.punts { margin: 0; padding: 0; list-style: none; }
+.punts li { position: relative; margin: 0 0 0.65rem; padding-left: 1.9rem; animation: entra 0.5s ease both; }
+.punts li:nth-child(1) { animation-delay: 0.15s; }
+.punts li:nth-child(2) { animation-delay: 0.25s; }
+.punts li:nth-child(3) { animation-delay: 0.35s; }
+.punts li:nth-child(4) { animation-delay: 0.45s; }
+.punts li:nth-child(5) { animation-delay: 0.55s; }
+.punts li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.5em;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.2rem;
+  background: var(--verd);
+  box-shadow: 0 0 0 4px rgba(8, 126, 120, 0.16);
+  transform: rotate(45deg);
+}
+.punts strong { font-weight: 700; color: var(--verd-fosc); }
+
+/* ---------- Portada ---------- */
+.card--portada h1 {
+  margin-bottom: 0.4rem;
+  font-size: 5rem;
+  background: linear-gradient(120deg, var(--tinta) 30%, var(--verd));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.card--portada h1::after { display: none; }
+.subtitol { margin: 0 0 1.5rem; font-size: 1.75rem; color: var(--verd); font-weight: 600; }
+.grup {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.4rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--tinta);
+  color: var(--blanc);
+  font-size: 1.75rem;
+  font-weight: 700;
+  box-shadow: var(--ombra-suau);
+}
+.membres { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.membres li {
+  padding: 0.35rem 1rem;
+  border: 2px solid rgba(8, 126, 120, 0.25);
+  border-radius: 999px;
+  background: var(--blanc);
+  font-size: 1.5rem;
+  font-weight: 600;
+  box-shadow: var(--ombra-suau);
+}
+.assignatura { margin: 0; font-size: 1.5rem; }
+
+/* targetes flotants al voltant del mòbil de la portada */
+.flota {
+  position: absolute;
+  z-index: 1;
+  min-width: 14rem;
+  box-shadow: var(--ombra);
+  animation: sura 5s ease-in-out infinite;
+}
+.flota--1 { top: 20%; left: 4%; }
+.flota--2 { bottom: 18%; left: 0; animation-delay: -2.5s; }
+
+/* ---------- Imatges ---------- */
+.visual img { display: block; max-width: 100%; max-height: 100%; height: auto; width: auto; }
+.mobil {
+  border: 9px solid var(--tinta);
+  border-radius: 2.2rem;
+  background: var(--tinta);
+  box-shadow: 0 22px 44px rgba(23, 46, 53, 0.28);
+}
+.card--portada .mobil { transform: rotate(3deg); }
+
+.fluxe { display: flex; gap: 0.6rem; align-items: flex-start; counter-reset: pantalla; }
+.fluxe figure { margin: 0; flex: 1 1 0; min-width: 0; text-align: center; counter-increment: pantalla; transition: transform 0.25s; }
+.fluxe figure:hover { transform: translateY(-6px); }
+.fluxe img { width: 100%; max-height: none; border: 4px solid var(--tinta); border-radius: 0.9rem; box-shadow: var(--ombra-suau); }
+.fluxe figcaption { margin-top: 0.5rem; font-size: 1.125rem; font-weight: 700; }
+.fluxe figcaption::before {
+  content: counter(pantalla);
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--verd);
+  color: var(--blanc);
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.sketch {
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--blanc);
+  box-shadow: var(--ombra);
+  transform: rotate(-1.5deg);
+}
+.visual img.sketch { max-height: 94%; }
+
+/* ---------- Taules ---------- */
+.taula { width: 100%; border-collapse: separate; border-spacing: 0 0.5rem; font-size: 1.125rem; }
+.taula caption { padding-bottom: 0.4rem; text-align: left; font-weight: 700; font-size: 1.25rem; }
+.taula th, .taula td { padding: 0.6rem 0.7rem; text-align: left; vertical-align: middle; }
+.taula thead th { color: var(--verd-fosc); font-weight: 700; }
+.taula tbody tr { box-shadow: var(--ombra-suau); border-radius: 0.8rem; }
+.taula tbody th { font-weight: 700; background: var(--blanc); border-radius: 0.8rem 0 0 0.8rem; border-left: 5px solid var(--verd); }
+.taula tbody td { background: var(--blanc); }
+.taula tbody td:last-child { border-radius: 0 0.8rem 0.8rem 0; }
+.nivell { display: inline-block; padding: 0.1rem 0.75rem; border-radius: 999px; font-weight: 700; }
+.nivell--alta { background: var(--menta); color: var(--tinta); border: 2px solid var(--verd); }
+.nivell--mitjana { background: var(--blanc); color: var(--tinta); border: 2px dashed var(--tinta); }
+.nivell--baixa { background: var(--rosa); color: var(--vermell); border: 2px solid var(--vermell); }
+
+/* ---------- Components (reproduïts del Figma) ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--verd);
+  border-radius: 1rem;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+.btn--primari { background: var(--verd); color: var(--blanc); }
+.btn--secundari { background: var(--blanc); color: var(--tinta); border-color: var(--blanc); }
+
+.saldo {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem;
+  background: var(--menta);
+  color: var(--tinta);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.saldo--negatiu { background: var(--rosa); color: var(--vermell); }
+
+.pas { display: flex; gap: 0.75rem; align-items: center; margin: 0; padding: 0.6rem 1rem; border-radius: 1rem; background: var(--menta); font-size: 1.125rem; font-weight: 700; list-style: none; }
+.pas__punt { width: 1rem; height: 1rem; border: 2px solid var(--tinta); border-radius: 50%; }
+.pas__punt--ple { background: var(--tinta); }
+
+.components {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 1.1rem;
+  border-radius: 1.4rem;
+  background: var(--blanc);
+  box-shadow: var(--ombra);
+}
+.components h2 { margin: 0 0 0.2rem; color: var(--verd-fosc); font-size: 1.125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.components .fila { display: flex; gap: 0.5rem; }
+.components .fila > * { flex: 1 1 0; }
+.components .saldo { margin: 0; }
+.components .btn--secundari { border-color: var(--tinta); }
+
+/* ---------- Codi (finestra d'editor) ---------- */
+.codi {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 2.9rem 1.2rem 1rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #10242a;
+  color: var(--menta);
+  box-shadow: var(--ombra);
+  font-family: "JetBrains Mono", "Consolas", "Menlo", monospace;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  white-space: pre;
+}
+.codi::before {
+  content: "";
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 1.2rem 0 #febc2e, 2.4rem 0 #28c840;
+}
+.codi::after {
+  content: attr(data-fitxer);
+  position: absolute;
+  top: 0.6rem;
+  right: 1.2rem;
+  color: #9fc9c2;
+  font-size: 1.125rem;
+}
+.codi .c { color: #8fd3c8; }
+.eti { margin: 0 0 0.4rem; font-size: 1.125rem; font-weight: 700; }
+.columna { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; min-width: 0; }
+
+/* ---------- Paleta ---------- */
+.paleta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; width: 100%; margin: 0; padding: 0; list-style: none; }
+.paleta li {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.9rem;
+  border: 2px solid rgba(23, 46, 53, 0.8);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: var(--ombra-suau);
+  transition: transform 0.2s;
+}
+.paleta li:hover { transform: translateY(-3px); }
+.paleta span { display: block; font-weight: 400; }
+
+/* ---------- Recorregut (conclusions) ---------- */
+.recorregut { position: relative; display: flex; flex-direction: column; gap: 0.6rem; width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: pas; }
+.recorregut::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.65rem;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--verd), var(--verd-clar));
+}
+.recorregut li {
+  position: relative;
+  padding: 0.65rem 1rem 0.65rem 3.6rem;
+  border-radius: 1rem;
+  background: var(--blanc);
+  font-size: 1.125rem;
+  font-weight: 700;
+  counter-increment: pas;
+  box-shadow: var(--ombra-suau);
+  animation: entra 0.5s ease both;
+}
+.recorregut li:nth-child(2) { animation-delay: 0.1s; }
+.recorregut li:nth-child(3) { animation-delay: 0.2s; }
+.recorregut li:nth-child(4) { animation-delay: 0.3s; }
+.recorregut li:nth-child(5) { animation-delay: 0.4s; }
+.recorregut li::before {
+  content: counter(pas);
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: var(--verd);
+  color: var(--blanc);
+  text-align: center;
+  line-height: 1.9rem;
+  box-shadow: 0 0 0 4px var(--menta);
+}
+.recorregut span { display: block; font-weight: 400; }
+
+/* captura sense estils: marc de navegador en lloc de mòbil */
+.mobil--estret {
+  flex: 0 1 42%;
+  min-width: 0;
+  border: 0;
+  border-top: 1.8rem solid #dfe7e5;
+  border-radius: 0.9rem;
+  background: var(--blanc);
+  box-shadow: var(--ombra);
+}
+
+/* ---------- Animacions ---------- */
+@keyframes entra {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sura {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
